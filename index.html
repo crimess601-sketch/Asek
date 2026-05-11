@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>King STORE - Topup & Jual Akun Game Terpercaya</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Montserrat:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        gold: {
+                            300: '#FDE047',
+                            400: '#FACC15',
+                            500: '#EAB308',
+                            600: '#CA8A04',
+                            700: '#A16207',
+                        },
+                        fafafa: {
+                            dark: '#1a0505',
+                            red: '#5c0a0a',
+                            light: '#8a0f0f'
+                        }
+                    },
+                    fontFamily: {
+                        cinzel: ['Cinzel', 'serif'],
+                        montserrat: ['Montserrat', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0f0505;
+            color: #ffffff;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(92, 10, 10, 0.4), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(202, 138, 4, 0.15), transparent 25%);
+        }
+        
+        /* Gold Text Gradient */
+        .text-gold-gradient {
+            background: linear-gradient(to right, #FDE047, #CA8A04, #FDE047);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: shine 3s linear infinite;
+        }
+
+        /* Gold Border Gradient */
+        .border-gold-gradient {
+            border: 2px solid transparent;
+            background-image: linear-gradient(#1a0505, #1a0505), linear-gradient(to right, #FDE047, #CA8A04);
+            background-origin: border-box;
+            background-clip: padding-box, border-box;
+        }
+
+        /* Animations */
+        @keyframes shine {
+            to { background-position: 200% center; }
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 15px rgba(234, 179, 8, 0.2); }
+            50% { box-shadow: 0 0 30px rgba(234, 179, 8, 0.6); }
+            100% { box-shadow: 0 0 15px rgba(234, 179, 8, 0.2); }
+        }
+
+        .floating { animation: float 4s ease-in-out infinite; }
+        .glow-box { animation: pulse-glow 3s infinite; }
+        
+        /* Glassmorphism */
+        .glass-nav {
+            background: rgba(26, 5, 5, 0.85);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(202, 138, 4, 0.3);
+        }
+    </style>
+</head>
+<body class="font-montserrat antialiased overflow-x-hidden selection:bg-gold-500 selection:text-fafafa-dark">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-nav transition-all duration-300 py-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-crown text-gold-400 text-2xl"></i>
+                    <span class="font-cinzel font-bold text-2xl tracking-wider text-gold-gradient">King STORE</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8 items-center">
+                    <a href="#beranda" class="text-gray-300 hover:text-gold-400 transition-colors font-medium text-sm uppercase tracking-wider">Beranda</a>
+                    <a href="#topup" class="text-gray-300 hover:text-gold-400 transition-colors font-medium text-sm uppercase tracking-wider"><i class="fa-solid fa-gamepad mr-1"></i> Topup Game</a>
+                    <a href="#jual-akun" class="text-gray-300 hover:text-gold-400 transition-colors font-medium text-sm uppercase tracking-wider"><i class="fa-solid fa-user-shield mr-1"></i> Jual Akun</a>
+                    <a href="#kontak" class="bg-gold-600 hover:bg-gold-500 text-white px-5 py-2 rounded-full font-bold transition-all shadow-[0_0_15px_rgba(202,138,4,0.4)]">Hubungi Kami</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-gold-400 hover:text-white focus:outline-none">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu (Hidden by default) -->
+        <div id="mobile-menu" class="hidden md:hidden bg-fafafa-dark border-b border-gold-600/30">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#beranda" class="block px-3 py-2 text-gray-300 hover:text-gold-400 font-medium">Beranda</a>
+                <a href="#topup" class="block px-3 py-2 text-gray-300 hover:text-gold-400 font-medium">Order/bongkar Domino</a>
+                <a href="#jual-akun" class="block px-3 py-2 text-gray-300 hover:text-gold-400 font-medium">Jual Akun DOMINO</a>
+                <a href="#kontak" class="block px-3 py-2 text-gold-400 font-bold">Kontak</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        <!-- Background Elements for FaFaFa vibe (Coins & Clouds) -->
+        <div class="absolute top-20 left-10 opacity-20 text-gold-500 text-6xl floating" style="animation-delay: 0s;"><i class=""></i></div>
+        <div class="absolute bottom-20 right-10 opacity-20 text-gold-500 text-6xl floating" style="animation-delay: 2s;"><i class="fa-solid fa-sack-dollar"></i></div>
+        <div class="absolute top-40 right-20 opacity-10 text-red-500 text-8xl floating" style="animation-delay: 1s;"><i class="fa-solid fa-cloud"></i></div>
+        <div class="absolute bottom-40 left-20 opacity-10 text-red-500 text-8xl floating" style="animation-delay: 3s;"><i class="fa-solid fa-cloud"></i></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Text Content -->
+                <div class="text-center lg:text-left">
+                    <div class="inline-block px-4 py-1 rounded-full border border-gold-500/50 bg-gold-500/10 text-gold-400 text-sm font-bold tracking-widest mb-6">
+                        <i class="fa-solid fa-star mr-2"></i>#1 KING STORE
+                    </div>
+                    <h1 class="text-5xl lg:text-7xl font-cinzel font-bold leading-tight mb-6">
+                       order <span class="text-gold-gradient block mt-2">bongkar</span> higgs DOMINO
+                    </h1>
+                    <p class="text-lg text-gray-300 mb-8 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                        Layanan profesional, cepat, dan aman. Layaknya grand jackpot, <span class="text-gold-400 font-bold">King STORE</span> memberikan kepuasan maksimal untuk kebutuhan Topup dan Akun Game impian Anda.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#topup" class="bg-gradient-to-r from-gold-600 to-gold-400 text-fafafa-dark px-8 py-4 rounded-full font-bold text-lg hover:shadow-[0_0_20px_rgba(250,204,21,0.5)] transition-all flex items-center justify-center">
+                            Lihat Layanan <i class="fa-solid fa-arrow-right ml-2"></i>
+                        </a>
+                        <a href="#kontak" class="border-2 border-gold-500 text-gold-400 px-8 py-4 rounded-full font-bold text-lg hover:bg-gold-500 hover:text-fafafa-dark transition-all flex items-center justify-center">
+                            Hubungi Admin
+                        </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+    <!-- Services Section -->
+    <section id="layanan" class="py-20 bg-fafafa-dark relative border-t border-gold-600/20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="font-cinzel text-4xl lg:text-5xl font-bold text-gold-gradient mb-4">LAYANAN KAMI</h2>
+                <div class="h-1 w-23 bg-gold-500 mx-auto rounded-full"></div>
+                <p class="mt-4 text-gray-400">Pilih layanan order/bongkar chip domino dengan pelayanan ekstra cepat.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                <!-- Topup Card -->
+                <div id="topup" class="border-gold-gradient rounded-2xl p-8 bg-black/50 backdrop-blur-sm hover:-translate-y-2 transition-transform duration-300 group cursor-pointer">
+                    <div class="w-0 bg-gradient-to-br from-fafafa-red to-red-600 rounded-2xl flex items-center justify-center mb-1 shadow-[0_0_15px_rgba(220,38,38,0.5)] border-red-400 group-hover:scale-110 transition-transform">
+                    <div class="absolute inset-0 opacity-25" style="background-image: radial-gradient(yellow 1px, transparent 1px); background-size: 1px 1px;"></div>
+                    </div>  
+                    <h3 class="font-cinzel text-2xl font-bold text-white mb-3 group-hover:text-gold-400 transition-colors">order/bongkar domino</h3>
+                    <p class="text-gray-400 mb-6 line-clamp-3">
+                        Layanan order/bongkar chip domino dengan. Proses super cepat dalam hitungan detik, dan jaminan 100%
+                    </p>
+                    <ul class="text-sm text-gray-300 space-y-2 mb-8 border-t border-gray-800 pt-4">
+                        <li><i class="fa-solid fa-check text-gold-500 mr-2"></i> Harga Termurah se-Indonesia</li>
+                        <li><i class="fa-solid fa-check text-gold-500 mr-2"></i> Proses tidak sampai 1 menit</li>
+                        <li><i class="fa-solid fa-check text-gold-500 mr-2"></i> Payment DANA</li>
+                    </ul>
+                    <a href="https://crimess601-sketch.github.io/Halooo/" href="#kontak" class="inline-block w-full text-center bg-gold-600/10 border border-gold-500 text-gold-400 py-3 rounded-xl font-bold hover:bg-gold-500 hover:text-fafafa-dark transition-all">
+                         Order/bongkar
+                    </a>
+                </div>
+
+                <!-- Jual Akun Card -->
+                <div id="jual-akun" class="border-gold-gradient rounded-2xl p-8 bg-black/50 backdrop-blur-sm hover:-translate-y-2 transition-transform duration-300 group cursor-pointer">
+                       <div class="w-0 bg-gradient-to-br from-fafafa-red to-red-600 rounded-2xl flex items-center justify-center mb-1 shadow-[0_0_15px_rgba(220,38,38,0.5)] border-red-400 group-hover:scale-110 transition-transform">
+                      <div class="absolute inset-0 opacity-25" style="background-image: radial-gradient(red 1px, transparent 1px); background-size: 1px 1px;"></div>
+                    </div>
+                    <h3 class="font-cinzel text-2xl font-bold text-white mb-3 group-hover:text-red-400 transition-colors">Jual Akun Domino</h3>
+                    <p class="text-gray-400 mb-6 line-clamp-3">
+                        Pusat jual beli akun game. Tersedia berbagai akun old, dan jaminan aman sampai ke tangan Anda tanpa hack-back.
+                    </p>
+                    <ul class="text-sm text-gray-300 space-y-2 mb-8 border-t border-gray-800 pt-4">
+                        <li><i class="fa-solid fa-check text-red-500 mr-2"></i> proses tidak sampai 1 menit</li>
+                        <li><i class="fa-solid fa-check text-red-500 mr-2"></i> Bergaransi Seumur Hidup</li>
+                        <li><i class="fa-solid fa-check text-red-500 mr-2"></i> payment DANA</li>
+                    </ul>
+                    <a href="https://crimess601-sketch.github.io/Oke/" href="#kontak" class="inline-block w-full text-center bg-red-900/20 border border-red-500 text-red-400 py-3 rounded-xl font-bold hover:bg-red-600 hover:text-white transition-all">
+                        Lihat AKUN
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+  </div>
+    </div>
+    </div>
+  </div>
+    </section>
+
+    <!-- Social Media & Contact Section -->
+    <section id="kontak" class="py-20 relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-t from-[#0f0505] to-fafafa-dark z-0"></div>
+        <div class="max-w-4xl mx-auto px-4 relative z-10 text-center">
+            <h2 class="font-cinzel text-3xl lg:text-4xl font-bold text-white mb-8">HUBUNGI <span class="text-gold-gradient">KING STORE</span></h2>
+            <p class="text-gray-400 mb-10 max-w-2xl mx-auto">
+                Customer service kami siap melayani Anda 24 jam non-stop. Dapatkan promo menarik, flash sale, dan penawaran khusus dengan mengikuti media sosial kami.
+            </p>
+
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-6">
+                <!-- WhatsApp -->
+                <a href="https://wa.me/6283176620598/" class="w-full sm:w-auto flex items-center justify-center gap-3 bg-[#25D366]/10 border border-[#25D366] text-[#25D366] hover:bg-[#25D366] hover:text-white px-8 py-4 rounded-full font-bold transition-all shadow-[0_0_15px_rgba(37,211,102,0.2)] hover:shadow-[0_0_25px_rgba(37,211,102,0.6)]">
+                    <i class="fa-brands fa-whatsapp text-2xl"></i>
+                    <span>WhatsApp</span>
+                </a>
+                
+                <!-- Facebook -->
+                <a href="https://www.facebook.com/profile.php?id=100069476635236" class="w-full sm:w-auto flex items-center justify-center gap-3 bg-[#1877F2]/10 border border-[#1877F2] text-[#1877F2] hover:bg-[#1877F2] hover:text-white px-8 py-4 rounded-full font-bold transition-all shadow-[0_0_15px_rgba(24,119,242,0.2)] hover:shadow-[0_0_25px_rgba(24,119,242,0.6)]">
+                    <i class="fa-brands fa-facebook-f text-2xl"></i>
+                    <span>Facebook</span>
+                </a>
+
+                <!-- TikTok -->
+                <a href="tiktok.com/@k1ng..store" class="w-full sm:w-auto flex items-center justify-center gap-3 bg-white/5 border border-white text-white hover:bg-white hover:text-black px-8 py-4 rounded-full font-bold transition-all shadow-[0_0_15px_rgba(255,255,255,0.1)] hover:shadow-[0_0_25px_rgba(255,255,255,0.5)]">
+                    <i class="fa-brands fa-tiktok text-2xl"></i>
+                    <span>TikTok</span>
+                </a>
+            
+                <!-- seruan aja -->
+                <a href="https://crimess601-sketch.github.io/Apaa/" class="w-full sm:w-auto flex items-center justify-center gap-3 bg-[#25D366]/10 border border-[#25D366] text-[#25D366] hover:bg-[#25D366] hover:text-white px-8 py-4 rounded-full font-bold transition-all shadow-[0_0_15px_rgba(37,211,102,0.2)] hover:shadow-[0_0_25px_rgba(37,211,102,0.6)]">
+                    <span>BUAT YANG UDAH FOLLOW</span>
+                </a>
+              </div>
+            
+            <div class="mt-16 inline-block p-[2px] rounded-2xl bg-gradient-to-r from-gold-500 via-fafafa-red to-gold-500 animate-[shine_3s_linear_infinite]" style="background-size: 200% auto;">
+                <div class="bg-[#0f0505] px-8 py-6 rounded-2xl flex items-center gap-4">
+                    <i class="fa-solid fa-shield-halved text-4xl text-gold-400"></i>
+                    <div class="text-left">
+                        <h4 class="font-bold text-white uppercase tracking-widest text-sm">Keamanan Transaksi 100%</h4>
+                        <p class="text-xs text-gray-400">Garansi uang kembali jika pesanan gagal.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-8 border-t border-gold-600/30">
+        <div class="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-crown text-gold-400"></i>
+                <span class="font-cinzel font-bold text-gold-gradient text-xl">King STORE</span>
+            </div>
+            <p class="text-gray-500 text-sm text-center">
+                &copy; 2026 KiNG STORE. AMAN TERPECAYA 100%
+            </p>
+            <div class="flex gap-4 text-gray-500">
+                <i class="fa-brands fa-cc-visa text-2xl hover:text-white transition-colors"></i>
+                <i class="fa-brands fa-cc-mastercard text-2xl hover:text-white transition-colors"></i>
+                <i class="fa-solid fa-wallet text-2xl hover:text-white transition-colors"></i>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Script for Mobile Menu -->
+    <script>
+        const btn = document.getElementById('mobile-menu-btn');
+        const menu = document.getElementById('mobile-menu');
+
+        btn.addEventListener('click', () => {
+            menu.classList.toggle('hidden');
+        });
+
+        // Close menu on click (mobile)
+        menu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                menu.classList.add('hidden');
+            });
+        });
+    </script>
+</body>
+</html>
